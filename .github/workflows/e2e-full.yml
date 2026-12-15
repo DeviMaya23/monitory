@@ -2,7 +2,7 @@ name: Full end-to-end
 
 # The full journey suite in Chromium, Firefox and WebKit, one job per browser so they run in
 # parallel. It is too slow for every pull request (pr-ci.yml runs the Chromium smoke subset
-# there), so it runs on merge to main, every night, and on demand: for a milestone, open
+# there), so it runs on merge to main and on demand: for a milestone, open
 # Actions > Full end-to-end > Run workflow on the milestone's commit.
 #
 # WebKit runs here, not on a Mac: Playwright no longer updates its macOS 14 WebKit build.
@@ -14,8 +14,6 @@ on:
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
-  schedule:
-    - cron: '0 3 * * *'
   workflow_dispatch:
 
 # A new run does not cancel one in progress, so a run started for a milestone is not lost.
