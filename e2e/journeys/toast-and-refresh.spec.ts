@@ -90,7 +90,9 @@ test.describe('M5 journeys 14 and 15: toast placement and the late save', () => 
       centre.x = again.x + again.width / 2
       centre.y = again.y + again.height / 2
     }
-    expect(await insideToast(page), 'the toast is back on top after Escape').toBe(true)
+    // The library puts the page behind a closing dialog back a moment after the dialog is hidden (WebKit
+    // hit-tests in that gap), so wait for the toast to be on top again rather than read it once.
+    await expect.poll(() => insideToast(page), { message: 'the toast is back on top after Escape', timeout: 5_000 }).toBe(true)
 
     // 2. A narrow window: 12 px from the bottom, the left and the right.
     await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 8_000 })
